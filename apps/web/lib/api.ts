@@ -1,6 +1,16 @@
-export const API_BASE = (
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1"
-).replace(/\/+$/, "");
+const PRODUCTION_API_URL = "https://api-contract-33s9.onrender.com/api/v1";
+const LOCAL_API_URL = "http://localhost:8000/api/v1";
+
+function defaultApiUrl(): string {
+  if (typeof window !== "undefined") {
+    const host = window.location.hostname;
+    if (host === "localhost" || host === "127.0.0.1") return LOCAL_API_URL;
+    return PRODUCTION_API_URL;
+  }
+  return process.env.NODE_ENV === "production" ? PRODUCTION_API_URL : LOCAL_API_URL;
+}
+
+export const API_BASE = (process.env.NEXT_PUBLIC_API_URL || defaultApiUrl()).replace(/\/+$/, "");
 
 const TOKEN_KEY = "acs_token";
 
